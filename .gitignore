@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Data that is too big or too private for git
+data/raw/*
+!data/raw/.gitkeep
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

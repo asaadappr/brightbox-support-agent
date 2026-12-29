@@ -1,0 +1,19 @@
+# Local services for development. Start: docker compose up -d   Stop: docker compose down
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: brightbox
+      POSTGRES_PASSWORD: local-only-password  # local container only; never reused anywhere
+      POSTGRES_DB: brightbox
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brightbox"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
